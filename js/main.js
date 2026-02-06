@@ -1,4 +1,32 @@
+// Apply saved theme immediately (before DOM ready to prevent flash)
+(function() {
+  const saved = localStorage.getItem('theme');
+  if (saved === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
+  // Theme toggle
+  const toggleButtons = document.querySelectorAll('.theme-toggle');
+  const root = document.documentElement;
+
+  function setTheme(theme) {
+    if (theme === 'light') {
+      root.setAttribute('data-theme', 'light');
+    } else {
+      root.removeAttribute('data-theme');
+    }
+    localStorage.setItem('theme', theme);
+  }
+
+  toggleButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const current = root.getAttribute('data-theme');
+      setTheme(current === 'light' ? 'dark' : 'light');
+    });
+  });
+
   // Mobile nav toggle
   const hamburger = document.querySelector('.nav-hamburger');
   const mobileNav = document.querySelector('.nav-mobile');

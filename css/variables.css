@@ -47,4 +47,30 @@
   --border-radius-sm: 6px;
   --border-radius-md: 10px;
   --border-radius-lg: 16px;
+
+  /* Nav glass */
+  --nav-bg: rgba(11, 13, 23, 0.85);
+  --nav-bg-scrolled: rgba(11, 13, 23, 0.95);
+}
+
+/* Light mode overrides */
+[data-theme="light"] {
+  --bg-primary: #F7F8FC;
+  --bg-secondary: #EDEEF5;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #F0F1F8;
+  --bg-input: #FFFFFF;
+
+  --text-primary: #0B0D17;
+  --text-secondary: #4A4D60;
+  --text-tertiary: #7C7F94;
+
+  --accent-primary: #5A52E0;
+  --accent-hover: #4840C4;
+
+  --border-subtle: #D8DAE5;
+  --border-hover: #C0C3D4;
+
+  --nav-bg: rgba(247, 248, 252, 0.85);
+  --nav-bg-scrolled: rgba(247, 248, 252, 0.95);
 }
